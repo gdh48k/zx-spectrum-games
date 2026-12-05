@@ -96,8 +96,8 @@ kempston_txt:   db      '1  KEMPSTO', &CE
 sinclair_txt:   db      '1  CURSOR ', &A0
 
 knight_txt:     db      '2  KNIGH', &D4
-wizard_txt:     db      '2  PANDA', &A0
-thief_txt:      db      '2  TORTL', &C5
+wizard_txt:     db      '2  WIZAR', &C4
+thief_txt:      db      '2  SERF ', &A0
 
 classicm_txt:   db      '3  CLASSIC CASTL', &C5
 explorer_txt:   db      '3  OPEN CASTLE  ', &A0
@@ -7251,19 +7251,19 @@ invert_stair_style:
                 ld      e, 0                    ; E = implicit room ID (starts at 0)
 
 .issloop:
-                ld      a,   e                    ; Load current room ID
+                ld      a,   e                  ; Load current room ID
                 cp      149                     ; Check if all 149 rooms have been processed (&95)
                 ret     z                       ; Exit if end of room_attrs reached
 
                 ld      a, (hl)                 ; Load current style ID (high byte)
 
-                ; Filter out styles below 5 or above 8
+                                                ; Filter out styles below 5 or above 8
                 cp      5
                 jr      c, .issnext             ; If style < 5, skip entry
                 cp      9
                 jr      nc, .issnext            ; If style >= 9, skip entry
 
-                ; Check if style is 5/6 vs 7/8
+                                                ; Check if style is 5/6 vs 7/8
                 cp      7
                 jr      nc, .toggle_7_8         ; If style >= 7, handle 7 <-> 8
 
@@ -7334,21 +7334,21 @@ invert_stair_door:
                 pop             de                      ; Restore Stair Room ID into E
                 ld              a, e                    ; Cache Stair Room ID in A
 
-                ; Offset room_table base by stair room id
+                ; Offset room_table base by stair id
                 ld              l, e
                 ld              h, 0                    ; HL = room index (E)
                 add             hl, hl                  ; HL = E * 2 (16-bit word offset)
                 ld              bc, room_table
                 add             hl, bc                  ; HL = room pointer
 
-                ; Dereference stair room structure address into HL
+                ; Dereference address of room into HL
                 ld              c, (hl)
                 inc             hl
                 ld              b, (hl)                 ; BC = room pointer
                 ld              l, c
                 ld              h, b                    ; HL = address of room
 
-                ; Fetch Door A (+0) and Door B (+2) record pointers
+                ; Fetch Door A & Door B pointers
                 ld              c, (hl)
                 inc             hl
                 ld              b, (hl)                 ; BC = Door A record pointer
@@ -7479,7 +7479,7 @@ entry_rooms:
 
 entry_mod:
                             
-                ;ld      a,  &86
+                ;ld      a,  &41
                 ;ld      (player_room), a   ; HARDCODE TEST START
 
                 ld      a, (start_state)
@@ -7509,17 +7509,26 @@ exit_rooms:
                 ; Table containing 4 alternate rooms for the acg door
                 ; Patch Address (2 bytes), Room ID (1 byte), X-Coord (1 byte)
                   
-                dw      alt_7e                  
-                db      &7e, &98                
+                ;dw      alt_7e                  
+                ;db      &7e, &98                
                 
                 dw      alt_41                  
                 db      &41, &90                
                 
-                dw      alt_68                  
-                db      &68, &98 
+                dw      alt_41                  
+                db      &41, &90 
 
-                dw      alt_86                  
-                db      &86, &98 
+                dw      alt_41                  
+                db      &41, &90 
+
+                dw      alt_41                  
+                db      &41, &90 
+
+                ;dw      alt_68                  
+                ;db      &68, &98 
+
+                ;dw      alt_86                  
+                ;db      &86, &98 
 
 
 
@@ -11300,7 +11309,7 @@ clear_sprite:
                 ld      l, (ix+3)
                 ld      h, (ix+4)
                 call    xy_to_display        ; convert coords in HL to display address in HL
-                ld      b, &18               ; 20 pixels high
+cs_height:      ld      b, &14               ; 20 pixels high (MODDED TO 24 pixels for)
 loc_A190:
                 ld      (hl), 0              ; clear 2 bytes wide
                 inc     l
@@ -11846,7 +11855,7 @@ dim_side_panel: ld      a, dark_cyan
                 ld      hl, lives_attr_yx    ; MOD: Change &7fc8 to &86c8 y,x coords
                 call    xy_to_attr           ; convert pixel coords in HL to attribute address
                 ld      bc, &0603            ; 6x3
-                ld      a, bright_white_bl     ; bright white (LIVES)
+                ld      a, bright_white     ; bright white (LIVES)
                 call    fill_bc_hl_a         ; fill C rows of B columns of value A at address HL
                 
 
@@ -11949,7 +11958,15 @@ draw_lives:
                 ld      b, 3                 ; up to 3 lives to draw
 loc_A2F2:
                 push    bc
+                
+                ld      a, &18               ; set sprite height to clear to 24 pixels   
+                ld      (cs_height+1), a
+                
                 call    clear_sprite         ; clear lives location
+                
+                ld      a, &14               ; restore sprite height to clear to 20 pixels   
+                ld      (cs_height+1), a
+                
                 ld      a, c
                 and     a                    ; life to show?
                 jr      z, loc_A2FD          ; jump if not

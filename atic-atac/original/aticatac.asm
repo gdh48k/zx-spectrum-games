@@ -2411,7 +2411,7 @@ print_text:
 
 start_game:
                 call    clear_game_data      ; clear 5E10-5FFF
-                ld      a, 3                 ; 3 lives on startup
+                ld      a, 0                 ; 3 lives on startup
                 ld      (lives), a
                 ld      hl, food_items
                 ld      (food_ptr), hl
@@ -7736,7 +7736,7 @@ h_acg_exit:
                 and     7                   ; Isolate bits 0, 1, and 2
                 cp      7                   ; All three parts present?
                 
-                ;jr      nz, loc_963B        ; If not, jump
+                jr      nz, loc_963B        ; If not, jump  (Comment out this to EXIT WITHOUT ACG KEY)
 
                 ; --- SUCCESS: OPEN DOOR ---
                 call    enter_door          ; Trigger the door transition

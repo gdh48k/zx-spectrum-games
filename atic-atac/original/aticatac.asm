@@ -1667,6 +1667,8 @@ reset_menu:
                 ld      hl, charset - 256
                 ld      (charset_addr), hl
 
+                
+
                 ;ld      a, 0                    ; Reset Current State 
                 ;ld      (cont_item+7), a
                 ;ld      (char_item+7), a
@@ -1674,6 +1676,8 @@ reset_menu:
                 ld      a, &FF                  ; Reset Previous State (Forces draw)
                 ld      (cont_item+8), a
                 ld      (char_item+8), a
+
+
 
                 ; Set Text Pointer for Control Item
                 ;ld      hl, control_txt_table
@@ -4444,8 +4448,24 @@ game_over:
                 call    game_story
 
 loc_8C4A:
-                call    loc_94A1              
+                
+                call    loc_94A1
+                call    reset_frank              
                 jp      reset_menu
+
+
+reset_frank:    ld      hl, char_state
+                ld      a, (hl)
+                cp      02              ; current char_state = frank?
+                ret     nz              ; return if not
+
+                ld      ix, char_item     
+                ld      a, (ix+8)
+                ld      (hl), a         ; rest char_state to previous selection
+                ret  
+
+
+
 
 ; -----------------------------------------------------------------------------
 ; Purpose:  Handles the sequence of events for the Game Over / Complete screen.
@@ -4518,14 +4538,14 @@ game_story:
                 call    wait_frames
 
                 ;reset Frank selection
-                ld      hl, char_state
-                ld      a, (hl)
-                cp      02              ; current char_state = frank?
-                ret     nz              ; return if not
+                ;ld      hl, char_state
+                ;ld      a, (hl)
+                ;cp      02              ; current char_state = frank?
+                ;ret     nz              ; return if not
 
-                ld      ix, char_item     
-                ld      a, (ix+8)
-                ld      (hl), a         ; rest char_state to previous selection
+                ;ld      ix, char_item     
+                ;ld      a, (ix+8)
+                ;ld      (hl), a         ; rest char_state to previous selection
 
                 ret
 
@@ -5423,7 +5443,7 @@ reset_game_state:
                 
 
                 xor     a
-                ld      (acg_key_flag), a ; <--- MANUALLY RESET OUR FLAG
+                ld      (acg_key_flag), a ; <--- MANUALLY RESET ACG FLAG
 
                 ; --- Reset UI Anchors to Side Panel ---
                 ld      a, minimap_x         

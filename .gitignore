@@ -1,3 +1,17 @@
+# Exclude emulator tapes and snapshots
+*.tap
+*.tzx
+*.sna
+*.z80
+
+# Exclude Pasmo symbol/label files
+*.sym
+labels
+labels.txt
+atic-atac/original/.symbols
+atic-atac/original/-s
+atic-atac/original$file_base_name.*
+
 # Exclude the build script
 build.bat
 assemble.bat
@@ -14,4 +28,3 @@ atic-atac/original/ORLA's SPRITE DATA
 atic-atac/original/Original Wizard data
 atic-atac/original/BERTIE'S SPRITE DATA
 atic-atac/original/ORIGINAL SERF DATA.asm
-

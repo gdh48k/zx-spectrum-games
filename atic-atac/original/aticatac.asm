@@ -4454,7 +4454,7 @@ loc_8C4A:
                 jp      reset_menu
 
 
-reset_frank:    ld      hl, char_state
+reset_frank:    ld      hl, char_state  
                 ld      a, (hl)
                 cp      02              ; current char_state = frank?
                 ret     nz              ; return if not

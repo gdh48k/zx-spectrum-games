@@ -1,0 +1,193 @@
+{
+  "kliveVersion": "0.71.0",
+  "machineType": "sp48",
+  "modelId": "pal",
+  "config": {
+    "screenFreq": "pal"
+  },
+  "clockMultiplier": 1,
+  "soundLevel": 0.5,
+  "soundMuted": false,
+  "savedSoundLevel": 0.5,
+  "media": {
+    "tape": ""
+  },
+  "machineSpecific": {},
+  "ide": {
+    "excludedProjectItems": []
+  },
+  "viewOptions": {
+    "theme": "dark"
+  },
+  "debugger": {
+    "schemaVersion": 1,
+    "breakpoints": [
+      {
+        "resource": "atic-atac/original/aticatac.asm",
+        "line": 2512,
+        "exec": true,
+        "resolvedAddress": 32614,
+        "ioMask": 65535,
+        "disabled": false,
+        "condition": "A==0",
+        "logMessage": "ACG room"
+      },
+      {
+        "resource": "atic-atac/original/aticatac.asm",
+        "line": 7242,
+        "exec": true,
+        "resolvedAddress": 40388,
+        "ioMask": 65535
+      },
+      {
+        "resource": "atic-atac/original/aticatac.asm",
+        "line": 9230,
+        "exec": true,
+        "resolvedAddress": 42659,
+        "ioMask": 65535
+      }
+    ],
+    "watchExpressions": [
+      {
+        "symbol": "lives",
+        "type": "b",
+        "direct": false
+      },
+      {
+        "symbol": "player_room",
+        "type": "b",
+        "direct": false
+      }
+    ],
+    "sourceWatches": []
+  },
+  "builder": {
+    "roots": [
+      "atic-atac/original/aticatac.asm"
+    ]
+  },
+  "workspaceSettings": {
+    "docsWorkspace": {
+      "version": 2,
+      "layout": {
+        "type": "leaf",
+        "areaId": "document-area-1"
+      },
+      "activeAreaId": "document-area-1",
+      "areas": [
+        {
+          "areaId": "document-area-1",
+          "documents": [
+            {
+              "type": "CodeEditor",
+              "id": "C:/Users/User/aticatac-klive/atic-atac/original/aticatac.asm",
+              "position": {
+                "line": 17408,
+                "column": 34
+              },
+              "viewState": {
+                "cursorState": [
+                  {
+                    "inSelectionMode": false,
+                    "selectionStart": {
+                      "lineNumber": 17408,
+                      "column": 34
+                    },
+                    "position": {
+                      "lineNumber": 17408,
+                      "column": 34
+                    }
+                  }
+                ],
+                "viewState": {
+                  "scrollLeft": 0,
+                  "firstPosition": {
+                    "lineNumber": 17395,
+                    "column": 1
+                  },
+                  "firstPositionDeltaTop": -18
+                },
+                "contributionsState": {
+                  "editor.contrib.findController": {
+                    "widgetViewZoneVisible": false,
+                    "scrollTop": 382719
+                  },
+                  "editor.contrib.folding": {
+                    "lineCount": 17614,
+                    "provider": "syntax",
+                    "foldedImports": false
+                  },
+                  "editor.contrib.wordHighlighter": false
+                }
+              }
+            },
+            {
+              "type": "Disassembly",
+              "id": "$disassembly",
+              "position": {
+                "line": 0,
+                "column": 0
+              },
+              "viewState": {
+                "topAddress": 39876,
+                "isFullView": true,
+                "currentSegment": 0,
+                "decimalView": false,
+                "bankLabel": true,
+                "autoRefresh": true,
+                "ram": true,
+                "screen": false,
+                "disassOffset": 0,
+                "sysVarNames": true,
+                "flow": true,
+                "inspector": true,
+                "romLabels": true
+              }
+            },
+            {
+              "type": "Memory",
+              "id": "$memory",
+              "position": {
+                "line": 0,
+                "column": 0
+              },
+              "viewState": {
+                "topIndex": 2048,
+                "isFullView": true,
+                "currentSegment": 0,
+                "decimalView": false,
+                "viewMode": "16x1",
+                "charDump": true,
+                "bankLabel": true,
+                "labelGutter": true,
+                "inspector": true,
+                "follow": ""
+              }
+            },
+            {
+              "type": "FileManager",
+              "id": "$fileManager",
+              "position": {
+                "line": 0,
+                "column": 0
+              },
+              "viewState": {
+                "locations": [
+                  {
+                    "driveId": "project:C:\\Users\\User\\aticatac-klive",
+                    "dir": "C:\\Users\\User\\aticatac-klive"
+                  },
+                  {
+                    "driveId": "host:C:\\Users\\User",
+                    "dir": "C:\\Users\\User\\Klive"
+                  }
+                ]
+              }
+            }
+          ],
+          "activeDocumentId": "C:/Users/User/aticatac-klive/atic-atac/original/aticatac.asm"
+        }
+      ]
+    }
+  }
+}

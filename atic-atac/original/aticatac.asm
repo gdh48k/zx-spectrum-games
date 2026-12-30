@@ -7505,8 +7505,8 @@ entry_rooms:
 
 entry_mod:
                             
-                ;ld      a,  $27
-                ;ld      (player_room), a   ; HARDCODE TEST START
+                ld      a,  $27
+                ld      (player_room), a   ; HARDCODE TEST START
 
                 ld      a, (start_state)
                 

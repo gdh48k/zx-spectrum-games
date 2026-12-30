@@ -1,3 +1,7 @@
 *.skool linguist-language=Assembly
 *.ctl text
 *.t2s text
+*.asm text eol=lf
+*.kz80.asm text eol=lf
+*.ksx text eol=crlf
+klive.project text eol=crlf

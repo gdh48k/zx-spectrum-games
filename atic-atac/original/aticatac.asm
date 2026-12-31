@@ -727,6 +727,10 @@ trap_2D_8D:     db  $19, $2d, $34, $50, $90, 3, $24, $e4
                 db  $1b, $8d, $34, $48, $94, 3, 0, 0
 trap_76_84:     db  $19, $76, $34, $50, $70, 3, $24, $e4
                 db  $1b, $84, $34, $48, $74, 3, 0, 0
+
+;trap_76_84:     db  $19, $76, $34, $50, $70, 3, $24, $e4 ; trapdoor to room 0
+;                db  $1b, $0, $34, $48, $74, 3, 0, 0 
+
 trap_8B_6C:     db  $19, $8b, $34, $50, $70, 3, $24, $e4
                 db  $1b, $6c, $34, $48, $74, 3, 0, 0
 trap_8D_6E:     db  $19, $8d, $34, $50, $50, 3, $24, $e4
@@ -6082,28 +6086,68 @@ loc_9114:
                 cp      $0c                  ; within range?
                 ret                          ; return no-carry if not
 
-; move player to room linked to entity (usually door)
+; ---------------------------------------------------------------------------
+; change_room: Move player to linked room, or ACG ($00) on finale trapdoor
+; Input:  IX = Entity/door record pointer (from get_linked_door)
+; Output: player_room, player_x, player_y, player_contact updated; jumps to main_loop
+; ---------------------------------------------------------------------------
 change_room:
-                call    get_linked_door      ; get connected door exit
-                ld      a, (ix+1)
-                ld      (player_room), a     ; move player to connected room
-                ld      a, (ix+2)            ; bits 3-0 used for x offset
-                rlca                         ; * 2
+                call    get_linked_door         ; IX = connected door exit
+                ld      a, (ix+0)               ; sprite ID
+                cp      $1b                     ; trapdoor?
+                jr      nz, use_linked_room     ; jump if not
+                
+                xor     a                       ; if so, set A = $00 (ACG room)
+                jr      set_room
+
+use_linked_room:
+                ld      a, (ix+1)               ; linked room ID
+
+set_room:
+                ld      (player_room), a
+                ld      a, (ix+2)               ; bits 3-0: X offset
+                rlca                            ; * 2
                 and     $1e
-                add     a, (ix+3)            ; add x
-                ld      (player_x), a        ; set player x to exit
-                ld      a, (ix+2)            ; bits 7-4 used for y offset
+                add     a, (ix+3)               ; base X
+                ld      (player_x), a
+                ld      a, (ix+2)               ; bits 7-4: Y offset
                 rrca
                 rrca
-                rrca                         ; * 2 (effectively)
+                rrca                            ; * 2
                 and     $1e
-                neg                          ; invert
-                add     a, (ix+4)            ; add y
-                ld      (player_y), a        ; set player y to exit
-                call    set_entry_walk       ; auto-walk into the room
+                neg
+                add     a, (ix+4)               ; base Y
+                ld      (player_y), a
+                call    set_entry_walk
                 ld      a, (player_contact)
                 or      $0f
                 ld      (player_contact), a
+
+
+
+
+; move player to room linked to entity (usually door)
+;change_room:
+;                call    get_linked_door      ; get connected door exit
+;                ld      a, (ix+1)
+;                ld      (player_room), a     ; move player to connected room
+;                ld      a, (ix+2)            ; bits 3-0 used for x offset
+;                rlca                         ; * 2
+;                and     $1e
+;                add     a, (ix+3)            ; add x
+;                ld      (player_x), a        ; set player x to exit
+;                ld      a, (ix+2)            ; bits 7-4 used for y offset
+;                rrca
+;                rrca
+;                rrca                         ; * 2 (effectively)
+;                and     $1e
+;                neg                          ; invert
+;                add     a, (ix+4)            ; add y
+;                ld      (player_y), a        ; set player y to exit
+;                call    set_entry_walk       ; auto-walk into the room
+;                ld      a, (player_contact)
+;                or      $0f
+;                ld      (player_contact), a
 enter_room:
                 ld      a, (player_room)
                 call    visit_room           ; mark room A as visited
@@ -9455,7 +9499,7 @@ loc_9893:
                 and     3                    ; time to change colour? (every 4 frames)
                 jr      nz, loc_989E         ; jump if not
                 inc     (ix+6)               ; cycle colour
-loc_989E:
+loc_989E: 
                 ld      a, (ix+6)
                 and     3                    ; 4 possible colours
                 ld      c, a

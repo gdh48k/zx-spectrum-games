@@ -7195,7 +7195,8 @@ inversion_mod:
 
                 ; reset mushroom location
                 ld      ix, mushrooms
-                ld      (ix+1), 7
+                ld      (ix+1), $50
+                ld      (ix+9), $43
 
                 ; Reset room attribute pointer to room_attr
                 ;ld      hl, room_attr           ; Default room attribute source
@@ -7240,6 +7241,7 @@ inversion_mod:
                 ; set mushroom location
                 ld      ix, mushrooms
                 ld      (ix+1), $27
+                ld      (ix+9), $7c
 
 
                 ; Patch room attribute pointer to dark_blue_val
@@ -7505,8 +7507,8 @@ entry_rooms:
 
 entry_mod:
                             
-                ld      a,  $27
-                ld      (player_room), a   ; HARDCODE TEST START
+                ld      a,  $7c
+                ld      (player_room), a   ; HARDCODE TEST START!
 
                 ld      a, (start_state)
                 
@@ -7518,7 +7520,7 @@ entry_mod:
 
 set_entry:      ld      a, r                ; Hardware entropy
                 ld      l, a
-                ld      a, (sysvar_FRAMES)  ; Time entropy
+                ld      a , (sysvar_FRAMES)  ; Time entropy
                 add     a, l                ; Mix them
                 and     7                   ; Result 0-7
 

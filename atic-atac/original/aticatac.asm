@@ -6093,6 +6093,12 @@ loc_9114:
 ; ---------------------------------------------------------------------------
 change_room:
                 call    get_linked_door         ; IX = connected door exit
+
+                ld      hl, acg_shortcut_flag   
+                ld      a, (hl)
+                and     a                       ; acg_shorcut_flag = 0
+                jr      z, use_linked_room      ; jump if so
+
                 ld      a, (ix+0)               ; sprite ID
                 cp      $1b                     ; trapdoor?
                 jr      nz, use_linked_room     ; jump if not
@@ -6447,6 +6453,7 @@ loc_92EF:
 acg_key_flag:   db      0
 pickup_timer:   db      0
 auto_pickup_flag: equ   1
+acg_shortcut_flag: db    0
 
 h_pickup_item:
                 call    save_entity         ; Save for undraw
@@ -6454,18 +6461,18 @@ h_pickup_item:
                 ; --- 1. THE PICKUP TIMER (The Buffer) ---
                 ld      a, (pickup_timer)
                 and     a                   ; Is timer at zero?
-                jr      z,check_handled   ; If zero, proceed to pickup logic.
+                jr      z, check_handled   ; If zero, proceed to pickup logic.
 
                 ; --- TIMER ACTIVE: COUNT DOWN ---
                 dec     a                   ; Subtract 1 from timer
                 ld      (pickup_timer), a
                 jp      draw_16x16          ; Skip pickup this frame
 
-.check_handled:
+check_handled:
                 ; --- 2. THE HANDLED CHECK ---
                 ld      a, (pickup_flags)
                 bit     1, a                ; Is an action already handled?
-                jr      nz, pickup_released ; Skip to release logic
+                jp      nz, pickup_released ; Skip to release logic
 
                 ; --- 3. AUTO / MANUAL TOGGLE ---
 
@@ -6497,8 +6504,19 @@ man_logic:
                 ;MOD - ACG key part picked up? 
                 ; ---------------------------------- 
 
-item_id_check:  ld      a, (ix+0)                   ; Get item ID
-                cp      $8c                         ; Is it < $8C (part 1)?
+item_id_check:  
+
+
+                ld      a, (ix+0)                   ; Get item ID
+wing_check:     cp      $84                         ; Wing? 
+                jr      nz, acg_check               ; If not, jump
+
+                ld      hl, acg_shortcut_flag       ; If so, set flag to 1
+                ld      (hl), 1
+
+
+
+acg_check:      cp      $8c                         ; Is it < $8C (part 1)?
                 jr      c, update_inv               ; If not, jump
                 cp      $8f                         ; Is it >= 8F (part 3)?
                 jr      nc, update_inv              ; If so, jump
@@ -7551,7 +7569,7 @@ entry_rooms:
 
 entry_mod:
                             
-                ld      a,  $7c
+                ld      a,  $64
                 ld      (player_room), a   ; HARDCODE TEST START!
 
                 ld      a, (start_state)

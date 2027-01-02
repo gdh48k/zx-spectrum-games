@@ -6535,7 +6535,16 @@ update_acg_flag:
                 or      (hl)                        ; Combine new bit with existing flags
                 ld      (hl), a                     ; Save updated flag
                 
-                call    inventory_sound
+                ;NEW CODE HERE
+                and     7                   ; Isolate bits 0, 1, and 2
+                cp      7                   ; All three acg parts collect?
+                
+                jr      nz, inv_sound      
+                ld      hl, acg_shortcut_flag
+                ld      (hl), 1
+                ;END OF NEW CODE
+
+ inv_sound:     call    inventory_sound
 
                 
                 ld      a, (pickup_flags)
@@ -7570,8 +7579,8 @@ entry_rooms:
 
 entry_mod:
                             
-                ld      a,  $64
-                ld      (player_room), a   ; HARDCODE TEST START!
+                ;ld      a,  $64
+                ;ld      (player_room), a   ; HARDCODE TEST START!
 
                 ld      a, (start_state)
                 

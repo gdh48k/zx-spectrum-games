@@ -5451,7 +5451,8 @@ reset_game_state:
                 
 
                 xor     a
-                ld      (acg_key_flag), a ; <--- MANUALLY RESET ACG FLAG
+                ld      (acg_key_flag), a ; 
+                ld      (acg_shortcut_flag), a
 
                 ; --- Reset UI Anchors to Side Panel ---
                 ld      a, minimap_x         
@@ -7822,9 +7823,15 @@ print_clock:
 h_acg_exit:
 
                 
-                ld      a, (acg_key_flag)   ; Get the collection state
-                and     7                   ; Isolate bits 0, 1, and 2
-                cp      7                   ; All three parts present?
+                ld      hl, acg_shortcut_flag   
+                ld      a, (hl)
+                and     a                       ; acg_shorcut_flag AND itself
+                jr      z, loc_963B             ; jump if zero
+                
+                
+                ;ld      a, (acg_key_flag)   ; Get the collection state
+                ;and     7                   ; Isolate bits 0, 1, and 2
+                ;cp      7                   ; All three parts present?
                 
                 ;jr      nz, loc_963B        ; If not, jump  (Comment out this to EXIT WITHOUT ACG KEY)
 
